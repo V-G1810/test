@@ -1,0 +1,146 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sarthak's little Christmas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A Christmas love page for Sarthak with falling snow, a tree of love notes, three small games, gift coupons and a letter. Night-sky winter look with red and gold.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Fredoka:wght@400;500;600&display=swap">
+<style>
+/* one snowy-night look: stacked, centred scenes */
+:root{color-scheme:dark;--night:#10204a;--panel:#1a2d63;--snow:#f4f8ff;--berry:#e8455f;--gold:#ffd166;--pine:#2f9e73}
+body{background:var(--night);color:var(--snow);font:17px/1.55 Fredoka,system-ui,sans-serif;text-align:center}
+main{max-width:620px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:grid;gap:28px}
+h1,h2{font-family:'Mountains of Christmas',cursive;line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h1{font-size:3rem;color:var(--gold)}h2{font-size:2rem}
+section{background:var(--panel);border-radius:22px;padding:22px 16px;min-width:0}
+p{margin:6px 0}
+button{font:600 1rem Fredoka,system-ui,sans-serif;border:0;border-radius:99px;padding:10px 18px;background:var(--berry);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+#snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,110vh)}}
+#tree{position:relative;width:min(300px,100%);aspect-ratio:3/3.6;margin:10px auto}
+#tree svg{width:100%;height:100%;display:block}
+#tree button{position:absolute;width:38px;height:38px;padding:0;transform:translate(-50%,-50%);background:var(--berry);box-shadow:inset -5px -5px 0 #0002;font-size:1.1rem}
+#tree button:nth-of-type(even){background:var(--gold);color:var(--night)}
+.note{min-height:3.2em;font-size:1.1rem;color:var(--gold)}
+canvas{width:100%;max-width:360px;height:320px;background:var(--night);border-radius:16px;touch-action:none;display:block;margin:10px auto}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:12px auto}
+.grid button{aspect-ratio:1;border-radius:14px;padding:0;font-size:1.8rem;background:var(--pine)}
+.grid button.up{background:var(--snow)}
+#ask{position:relative;height:170px}
+#ask button{position:absolute;top:20px}
+#yes{left:18%;background:var(--pine)}#no{left:60%}
+.gifts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.gifts button{width:140px;min-height:100px;border-radius:14px;background:var(--berry)}
+.gifts button.open{background:var(--snow);color:var(--night)}
+#letter{background:var(--snow);color:var(--night);border-radius:14px;padding:18px;text-align:left;margin-top:14px}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
+</style>
+<div id="snow"></div>
+<main>
+<header>
+  <h1>Merry Christmas, Sarthak</h1>
+  <p>I made you a tiny winter world. Tap everything. 🎄</p>
+</header>
+
+<section>
+  <h2>Our love tree</h2>
+  <p>Each ornament has a reason I like you.</p>
+  <div id="tree">
+    <svg viewBox="0 0 300 360" aria-hidden="true">
+      <rect x="130" y="300" width="40" height="45" rx="6" fill="#8a5a3b"/>
+      <path d="M150 45 215 135H185L250 220H215L280 310H20L85 220H50L115 135H85Z" fill="#2f9e73"/>
+      <path d="M150 8l10 24 26 2-20 17 7 26-23-14-23 14 7-26-20-17 26-2z" fill="#ffd166"/>
+    </svg>
+  </div>
+  <p class="note" id="reason" aria-live="polite">Pick an ornament.</p>
+</section>
+
+<section>
+  <h2>Catch my love</h2>
+  <p>Slide your finger to move the stocking. Catch 15 hearts in 30 seconds. Coal takes 2 away.</p>
+  <canvas id="game" width="360" height="320"></canvas>
+  <p class="note" id="score" aria-live="polite">Score 0</p>
+  <button id="start">Start game</button>
+</section>
+
+<section>
+  <h2>Match the mistletoe</h2>
+  <p>Find all 6 pairs.</p>
+  <div class="grid" id="grid"></div>
+  <p class="note" id="mem" aria-live="polite">Moves 0</p>
+  <button id="again">Shuffle again</button>
+</section>
+
+<section>
+  <h2>Very serious question</h2>
+  <p>Do you love me?</p>
+  <div id="ask"><button id="yes">Yes</button><button id="no">No</button></div>
+  <p class="note" id="ans" aria-live="polite"></p>
+</section>
+
+<section>
+  <h2>Your presents</h2>
+  <p>Only one present per visit. Close this page and come back for the next. Screenshot one to redeem it.</p>
+  <div class="gifts" id="gifts"></div>
+  <p class="note" id="giftNote" aria-live="polite"></p>
+</section>
+
+<section>
+  <h2>One last thing</h2>
+  <button id="openLetter">Open my letter 💌</button>
+  <div id="letter" hidden>
+    <p>Hey Sarthak,</p>
+    <p>Okay so I'm not great at serious letters, so this is just me. I really like you. Like, annoyingly much.</p>
+    <p>Thanks for putting up with my random rants, my mood swings about food and me saying "one last thing" five times. You're honestly my favourite person to do nothing with.</p>
+    <p>Merry Christmas, dummy. Stick around for the next one too, yeah?</p>
+    <p>Love you,<br>Bubu ❤️</p>
+  </div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+for(let i=0;i<45;i++){const s=document.createElement('i'),d=3+Math.random()*5;s.style.cssText=`left:${Math.random()*100}%;width:${d}px;height:${d}px;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*15}s`;$('snow').append(s)}
+
+const reasons=["Your smile fixes my mood.","You listen, even to my longest stories.","You make me laugh when I don't want to.","I feel safe being silly with you.","You believe in me on days I don't.","You're my favourite notification.","Even boring plans are fun with you.","You're you. That's the whole reason."];
+[[50,27],[42,39],[60,42],[36,55],[57,58],[27,76],[50,73],[73,79]].forEach(([x,y],i)=>{const b=document.createElement('button');b.textContent='♥';b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label','Reason '+(i+1));b.onclick=()=>$('reason').textContent=reasons[i];$('tree').append(b)});
+
+const c=$('game').getContext('2d');let px=180,items=[],score=0,end=0,run=false,last=0,spawn=0;
+const move=e=>{const r=$('game').getBoundingClientRect();px=(e.clientX-r.left)*360/r.width};
+$('game').onpointermove=$('game').onpointerdown=move;
+addEventListener('keydown',e=>{if(!run)return;if(e.key==='ArrowLeft'){px=Math.max(20,px-30);e.preventDefault()}if(e.key==='ArrowRight'){px=Math.min(340,px+30);e.preventDefault()}});
+function draw(){c.clearRect(0,0,360,320);c.textAlign='center';c.font='28px serif';items.forEach(o=>c.fillText(o.bad?'🪨':'❤️',o.x,o.y));c.font='44px serif';c.fillText('🧦',px,305)}
+function tick(t){if(!run)return;const dt=Math.min((t-last)/1000,.05);last=t;spawn-=dt;
+if(spawn<0){items.push({x:25+Math.random()*310,y:0,bad:Math.random()<.25});spawn=.45}
+items.forEach(o=>o.y+=170*dt);
+items=items.filter(o=>{if(o.y>270&&o.y<315&&Math.abs(o.x-px)<34){score=Math.max(0,score+(o.bad?-2:1));return false}return o.y<345});
+draw();const left=Math.ceil((end-t)/1000);$('score').textContent=`Score ${score} · ${Math.max(0,left)}s`;
+if(left<=0){run=false;$('start').hidden=false;$('start').textContent='Play again';$('score').textContent=score>=15?`${score} hearts! You win one forehead kiss. 😘`:`${score} hearts. So close, try again!`;return}
+requestAnimationFrame(tick)}
+$('start').onclick=()=>{items=[];score=0;spawn=0;run=true;last=performance.now();end=last+30000;$('start').hidden=true;requestAnimationFrame(tick)};
+draw();
+
+let open=[],moves=0,found=0,round=0;
+function deal(){open=[];moves=found=0;round++;$('mem').textContent='Moves 0';$('grid').innerHTML='';
+const f=['🎄','🎅','🎁','⛄','🦌','💋'],d=[...f,...f];for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}
+d.forEach((v,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Card '+(i+1));b.onclick=()=>{if(open.length>1||b.classList.contains('up'))return;b.textContent=v;b.classList.add('up');b.setAttribute('aria-label',v);open.push(b);
+if(open.length<2)return;moves++;$('mem').textContent='Moves '+moves;
+if(open[0].textContent===v){open=[];if(++found===6)$('mem').textContent=`All matched in ${moves} moves. We're a perfect pair too. 💞`}
+else{const r=round;setTimeout(()=>{if(r!==round)return;open.forEach(x=>{x.textContent='';x.classList.remove('up');x.setAttribute('aria-label','Hidden card')});open=[]},800)}};$('grid').append(b)})}
+$('again').onclick=deal;deal();
+
+let tries=0;
+function dodge(){tries++;const n=$('no');n.style.left=Math.random()*75+'%';n.style.top=Math.random()*120+'px';$('ans').textContent=['Nice try.','Wrong button, baby.','You can\'t catch it.','Just say yes 🥺'][tries%4]}
+$('no').onpointerenter=dodge;$('no').onclick=dodge;
+$('yes').onclick=()=>{$('ans').textContent='I knew it! I love you too. ❤️';$('no').hidden=true};
+
+const KEY='sarthak-gifts';let got=[],used=false;
+try{got=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+["One long hug, no time limit","A movie night, you pick","Your favourite snack, my treat","Win one argument, free"].forEach((t,i)=>{const b=document.createElement('button');b.textContent='🎁 Gift '+(i+1);
+const show=()=>{b.textContent=t;b.classList.add('open')};if(got.includes(i))show();
+b.onclick=()=>{if(b.classList.contains('open'))return;if(used){$('giftNote').textContent='No peeking! Close the page and open it again for your next present. 🙈';return}
+used=true;show();got.push(i);try{localStorage.setItem(KEY,JSON.stringify(got))}catch(e){}
+$('giftNote').textContent=got.length<4?'Come back later for another one. 💝':'That was the last one. You got them all!'};$('gifts').append(b)});
+$('openLetter').onclick=()=>{$('letter').hidden=false;$('openLetter').hidden=true};
+</script>
+
+</body></html>
